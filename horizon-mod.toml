@@ -1,0 +1,16 @@
+id = "punchy_look"
+name = "Punchy Look"
+version = "1.0.0"
+description = "First-person hands in the style of Punchy: only a short stub of arm shows in the bottom corner, big items held upright and leaning in, with sway, bob, breathing and swings. Every value can be tuned in the settings. F9 turns it on or off. Turn off PR Punshi while you use it."
+authors = ["fohystanXD"]
+api = "0.1"
+side = "client"
+capabilities = ["render", "input", "ui", "storage"]
+experimental = ["render", "input", "ui"]
+minecraft = "26.3"
+license = "MIT"
+
+[contact]
+homepage = "https://github.com/fohystanXD/punchy-look"
+sources = "https://github.com/fohystanXD/punchy-look"
+issues = "https://github.com/fohystanXD/punchy-look/issues"
