@@ -31,16 +31,14 @@ enum Unit {
     Degrees,
 }
 
-// The look of the Punchy remake: a short stub of arm in the bottom corner, a big item held
-// upright and leaning in. These are a first guess; tune them in the settings.
-const SETTINGS: [Setting; 10] = [
+// The look of the Punchy remake: a short stub of arm in the bottom corner and a big item.
+// These are a first guess; tune them in the settings. There is no arm rotation here: it needs a
+// newer Horizon than some players have (render.set-hand-rotation).
+const SETTINGS: [Setting; 7] = [
     Setting { key: "size", label: "Arm and item size", default: 1.0, min: 0.5, max: 2.0, unit: Unit::Percent },
     Setting { key: "x", label: "Arms to the side", default: 0.45, min: -1.0, max: 1.0, unit: Unit::Blocks },
     Setting { key: "y", label: "Arms height", default: -0.30, min: -1.0, max: 1.0, unit: Unit::Blocks },
     Setting { key: "z", label: "Arms back", default: 0.0, min: -1.0, max: 1.0, unit: Unit::Blocks },
-    Setting { key: "pitch", label: "Arms raise", default: 0.0, min: -60.0, max: 60.0, unit: Unit::Degrees },
-    Setting { key: "yaw", label: "Arms open (minus brings in)", default: -15.0, min: -60.0, max: 60.0, unit: Unit::Degrees },
-    Setting { key: "roll", label: "Arms twist (minus leans in)", default: -10.0, min: -60.0, max: 60.0, unit: Unit::Degrees },
     Setting { key: "sway", label: "Turn sway", default: 0.5, min: 0.0, max: 1.0, unit: Unit::Percent },
     Setting { key: "bob", label: "Walk bob", default: 0.75, min: 0.0, max: 1.0, unit: Unit::Percent },
     Setting { key: "swing", label: "Swing strength", default: 1.5, min: 0.0, max: 2.0, unit: Unit::Percent },
@@ -49,12 +47,9 @@ const SIZE: usize = 0;
 const X: usize = 1;
 const Y: usize = 2;
 const Z: usize = 3;
-const PITCH: usize = 4;
-const YAW: usize = 5;
-const ROLL: usize = 6;
-const SWAY: usize = 7;
-const BOB: usize = 8;
-const SWING: usize = 9;
+const SWAY: usize = 4;
+const BOB: usize = 5;
+const SWING: usize = 6;
 
 struct Look {
     enabled: bool,
@@ -97,7 +92,6 @@ impl Look {
         let v = &self.values;
         render::set_hand_size(v[SIZE]);
         render::set_hand_offset(v[X], v[Y], v[Z]);
-        render::set_hand_rotation(v[PITCH], v[YAW], v[ROLL]);
         render::set_hand_animations(HandAnimations {
             enabled: self.enabled,
             arm_holds_items: true,
